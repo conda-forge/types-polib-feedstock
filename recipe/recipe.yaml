@@ -2,7 +2,7 @@
 schema_version: 1
 
 context:
-  version: "1.2.0.20261202"
+  version: "1.2.0.20261216"
 
 package:
   name: types-polib
@@ -10,7 +10,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/t/types-polib/types_polib-${{ version }}.tar.gz
-  sha256: d10cae3359b3e08c262f5ea16511a8521074529d388d2812ebca262b2851473a
+  sha256: b1520742d2f836e7ac32a1fd4e26ea9697598965be553249eb4b2fdc26a2c58d
 
 build:
   number: 0
