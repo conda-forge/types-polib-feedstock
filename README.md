@@ -3,11 +3,13 @@ About types-polib-feedstock
 
 Feedstock license: [BSD-3-Clause](https://github.com/conda-forge/types-polib-feedstock/blob/main/LICENSE.txt)
 
-Home: https://github.com/python/typeshed
+Home: https://pypi.org/project/types-polib
 
 Package license: Apache-2.0 AND MIT
 
 Summary: Typing stubs for polib
+
+Development: https://github.com/python/typeshed/tree/main/stubs/polib
 
 Current build status
 ====================

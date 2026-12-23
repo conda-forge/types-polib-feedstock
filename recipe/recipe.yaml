@@ -2,41 +2,47 @@
 schema_version: 1
 
 context:
-  version: "1.2.0.20261217"
+  version: "1.2.0.20261223"
 
 package:
   name: types-polib
   version: ${{ version }}
 
 source:
-  url: https://pypi.org/packages/source/t/types-polib/types_polib-${{ version }}.tar.gz
-  sha256: 6e3a2dcbaa36d3c592c232c25adc1a715386c22679292988ca6274d535622e88
+  url: https://files.pythonhosted.org/packages/source/t/types-polib/types_polib-${{ version }}.tar.gz
+  sha256: 13420ba9f37f2c9ce4645042daa92ec855afba8cbed9140c55119b4237997010
 
 build:
   number: 0
   noarch: python
   script:
-    - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation --disable-pip-version-check
+    - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation --disable-pip-version-check --check-build-dependencies
 
 requirements:
   host:
     - pip
     - python ${{ python_min }}.*
-    - setuptools
+    - setuptools >=82.0.1
   run:
     - python >=${{ python_min }}
 
 tests:
   - package_contents:
+      strict: true
       site_packages:
-        - polib-stubs/__init__.pyi
+        - polib-stubs/*.pyi
+        - polib-stubs/{py.typed,METADATA.toml}
+        - types_polib-${{ version }}.dist-info/**
   - python:
       imports: []
       pip_check: true
-      python_version: ${{ python_min }}.*
+      python_version:
+        - ${{ python_min }}.*
+        - ${{ python_check_max }}.*
 
 about:
-  homepage: https://github.com/python/typeshed
+  homepage: https://pypi.org/project/types-polib
+  repository: https://github.com/python/typeshed/tree/main/stubs/polib
   summary: Typing stubs for polib
   license: Apache-2.0 AND MIT
   license_file: LICENSE
